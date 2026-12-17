@@ -190,21 +190,19 @@ header{background-blend-mode:soft-light,normal,normal,normal;background-size:240
 .ilogo>*{position:absolute;inset:0}
 .limg{background:var(--logo) center/100% 100% no-repeat;opacity:0;animation:iIn .7s cubic-bezier(.2,.7,.2,1) .15s forwards}
 .lmask{-webkit-mask:var(--logo) center/100% 100% no-repeat;mask:var(--logo) center/100% 100% no-repeat}
-.tint{background:linear-gradient(100deg,#b06ad0 0%,#8a4a9d 18%,#7a5fc8 38%,#5b62ad 55%,#4f9be6 75%,#5cc3ec 90%,#b8ecff 100%);background-size:170% 100%;background-position:100% 0;opacity:0;animation:iTint 2s ease-in-out .6s forwards}
-.shine{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%);background-size:260% 100%;background-position:120% 0;opacity:0;animation:iShine .8s ease-in-out 1.85s forwards}
-.gp,.gb{inset:-40% 10% -40% -40%!important;border-radius:50%;opacity:0;pointer-events:none}
-.gp{background:radial-gradient(closest-side,rgba(150,80,190,.6),transparent);animation:iGb 1.8s ease-in-out .6s forwards}
-.gb{inset:-40% -40% -40% 10%!important;background:radial-gradient(closest-side,rgba(70,170,240,.55),transparent);animation:iGb 1.8s ease-in-out .7s forwards}
-.islogan{margin:0;font-size:clamp(12px,2.6vw,18px);color:#cfd2dc;letter-spacing:.32em;text-indent:.32em;opacity:0;animation:iIn .8s ease 1s forwards;text-align:center}
+.orb{inset:-35% auto -35% -60%!important;width:60%;background:linear-gradient(90deg,rgba(92,195,236,.6),rgba(91,98,173,.65) 50%,rgba(150,80,190,.7));-webkit-mask:radial-gradient(closest-side,#000,rgba(0,0,0,.35) 55%,transparent);mask:radial-gradient(closest-side,#000,rgba(0,0,0,.35) 55%,transparent);opacity:0;pointer-events:none;animation:iOrb 2s cubic-bezier(.4,0,.6,1) .75s forwards}
+.swg{filter:blur(9px);opacity:.95;pointer-events:none}
+.swg>*{position:absolute;inset:0}
+.sw{background:linear-gradient(90deg,transparent 0 30%,rgba(92,195,236,0) 31%,#5cc3ec 41%,#4f8fe6 47%,#e9f4ff 50%,#a56ad8 53%,#8a4a9d 60%,rgba(138,74,157,0) 69%,transparent 70% 100%);background-size:300% 100%;background-position:100% 0;animation:iSweep 2s cubic-bezier(.4,0,.6,1) .75s forwards}
+.fill{background:linear-gradient(100deg,#b06ad0,#8a4a9d 18%,#7a5fc8 38%,#5b62ad 55%,#4f9be6 75%,#5cc3ec 92%);opacity:0}
+.islogan{margin:0;white-space:nowrap;font-size:clamp(12px,2.6vw,18px);color:#cfd2dc;letter-spacing:.32em;text-indent:.32em;opacity:0;animation:iIn .8s ease 1s forwards;text-align:center}
 #skip{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#b9b8c3;font-size:14px;font-weight:600}
 .shards{position:absolute;inset:0;transform-style:preserve-3d}
 .shard{position:absolute;inset:0;background:linear-gradient(100deg,#b06ad0,#8a4a9d 18%,#7a5fc8 38%,#5b62ad 55%,#4f9be6 75%,#5cc3ec 92%);backface-visibility:visible;will-change:transform,opacity}
 .flash{position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,rgba(210,240,255,.7),rgba(92,195,236,.18) 35%,transparent 60%);opacity:0;pointer-events:none}
 @keyframes iIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes iTint{0%{opacity:0;background-position:100% 0}30%{opacity:1}100%{opacity:1;background-position:0 0}}}
-@keyframes iShine{0%{opacity:1;background-position:120% 0}100%{opacity:1;background-position:-20% 0}}
-@keyframes iGp{0%{opacity:0;transform:scale(.6)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1)}}
-@keyframes iGb{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.05)}100%{opacity:.9;transform:scale(1)}}
+@keyframes iSweep{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes iOrb{0%{opacity:0;transform:translateX(0)}25%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translateX(267%)}}
 @keyframes iShake{0%,100%{transform:none}20%{transform:translate(-4px,2px) rotate(-.6deg)}45%{transform:translate(4px,-2px) rotate(.5deg)}70%{transform:translate(-2px,1px)}}
 .enter header .wrap>*,.enter nav{animation:pIn .7s cubic-bezier(.2,.7,.2,1) both}
 .enter header .wrap>*:nth-child(2){animation-delay:.08s}.enter nav{animation-delay:.14s}
@@ -259,7 +257,7 @@ body:not(.admin) .g{cursor:default}
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="BRAVE WORKOUT 인트로">
-  <div class="ilogo" id="ilogo"><span class="gp"></span><span class="gb"></span><span class="limg" role="img" aria-label="BRAVE WORKOUT"></span><span class="tint lmask"></span><span class="shine lmask"></span></div>
+  <div class="ilogo" id="ilogo"><span class="orb"></span><span class="limg" role="img" aria-label="BRAVE WORKOUT"></span><span class="swg"><span class="sw lmask"></span></span><span class="sw lmask"></span><span class="fill lmask"></span></div>
   <p class="islogan mi">FORTUNE FAVORS THE BRAVE</p>
   <button type="button" id="skip">건너뛰기</button>
 </div>
@@ -669,7 +667,7 @@ let broke=false;const T=[];
 const shatter=()=>{
   if(broke)return;broke=true;T.forEach(clearTimeout);
   const L=document.getElementById('ilogo');
-  L.querySelectorAll('.limg,.tint,.shine').forEach(e=>e.style.visibility='hidden');
+  L.querySelectorAll('.limg,.swg,.sw,.orb,.fill').forEach(e=>e.style.visibility='hidden');
   const box=document.createElement('div');box.className='shards';
   const C=7,R=5,P=[];
   for(let r=0;r<=R;r++){P[r]=[];for(let c=0;c<=C;c++){const edge=r===0||r===R||c===0||c===C;
@@ -691,7 +689,6 @@ const shatter=()=>{
     el.animate([{transform:'translate3d(0,0,0)',opacity:1},{transform:`translate3d(${vx*6}px,${vy*6}px,0) rotate(${(Math.random()-.5)*3}deg)`,opacity:1,offset:.22},{transform:`translate3d(${dx*.35}px,${dy*.2}px,${dz*.4}px) rotate3d(${rx},${ry},${rz},${ang*.3}deg)`,opacity:1,offset:.5},{transform:`translate3d(${dx*.8}px,${dy*.75}px,${dz*.8}px) rotate3d(${rx},${ry},${rz},${ang*.8}deg)`,opacity:.9,offset:.8},{transform:`translate3d(${dx}px,${dy}px,${dz}px) rotate3d(${rx},${ry},${rz},${ang}deg)`,opacity:0}],{duration:1500+Math.random()*600,delay:Math.min(len,w)/w*120,easing:'cubic-bezier(.3,.1,.3,1)',fill:'forwards'});
   });
   L.appendChild(box);
-  L.querySelectorAll('.gb,.gp').forEach(gb=>{gb.style.visibility='';gb.getAnimations().forEach(x=>x.cancel());gb.animate([{opacity:.9,transform:'scale(1)'},{opacity:0,transform:'scale(1.6)'}],{duration:700,easing:'ease-out',fill:'forwards'})});
   const fl=document.createElement('span');fl.className='flash';L.appendChild(fl);
   fl.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)',offset:.15},{opacity:0,transform:'scale(1.4)'}],{duration:700,easing:'ease-out',fill:'forwards'});
   L.animate([{transform:'none'},{transform:'translate(-5px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-2px,1px)'},{transform:'none'}],{duration:320});
@@ -699,8 +696,8 @@ const shatter=()=>{
   setTimeout(()=>{I.classList.add('out');document.documentElement.style.overflow='';document.body.classList.add('enter')},820);
   setTimeout(done,1900);
 };
-const crack=()=>{const L=document.getElementById('ilogo');L.animate([{transform:'none'},{transform:'scale(1.02) translate(-2px,1px)'},{transform:'scale(1.03) translate(2px,-1px)'},{transform:'scale(1.035)'}],{duration:260,fill:'forwards'})};
-T.push(setTimeout(crack,2550),setTimeout(shatter,2820));
+const crack=()=>{const L=document.getElementById('ilogo');L.querySelector('.fill').animate([{opacity:0},{opacity:1}],{duration:240,fill:'forwards'});L.animate([{transform:'none'},{transform:'scale(1.02) translate(-2px,1px)'},{transform:'scale(1.03) translate(2px,-1px)'},{transform:'scale(1.035)'}],{duration:260,fill:'forwards'})};
+T.push(setTimeout(crack,2780),setTimeout(shatter,3050));
 I.addEventListener('click',e=>{if(broke)done();else shatter()});
 addEventListener('keydown',e=>{if(I.isConnected&&(e.key==='Escape'||e.key==='Enter'||e.key===' ')){e.preventDefault();broke?done():shatter()}});
 }
