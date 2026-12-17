@@ -15,6 +15,7 @@
 | `logo.webp` | 어두운 배경용 로고 |
 | `supabase/migrations/…_brave_workout_init.sql` | 표, 권한(RLS), 사진 저장소 만들기 |
 | `supabase/migrations/…_brave_workout_gallery.sql` | 사진 탭(모임 앨범)용 표 |
+| `supabase/migrations/…_brave_workout_member_upload.sql` | 업로드 코드로 멤버도 사진 올리기 |
 
 `config.js`가 비어 있으면 페이지 안에 든 기본 내용(규칙·운영진·모임 기록)만 보여요. 멤버 정보는 Supabase에서만 불러와요. 연결 전에는 관리자 기능도 꺼져 있어요.
 
@@ -24,7 +25,7 @@
 
 1. 새 프로젝트를 만들어요. 리전은 서울(Northeast Asia, Seoul)을 권해요.
 2. **SQL Editor**에서 `supabase/migrations/…_brave_workout_init.sql` 내용을 붙여 넣고 실행해요.
-   이어서 `…_brave_workout_gallery.sql`도 실행해요. 사진 탭에 쓰는 표예요. 이미 설정을 마친 프로젝트라면 이 파일만 한 번 실행하면 돼요.
+   이어서 `…_brave_workout_gallery.sql`, `…_brave_workout_member_upload.sql` 순서로 실행해요. 사진 탭에 쓰는 표와 권한이에요. 이미 설정을 마친 프로젝트라면 이 두 파일만 실행하면 돼요.
 3. 처음 데이터(멤버·모임·규칙·운영진)를 넣어요. 멤버 개인정보가 들어 있어서 이 공개 저장소에는 올리지 않고 따로 보관해요.
 4. **Authentication → Users → Add user**에서 관리자 계정을 만들어요. 이메일과 비밀번호를 넣고 *Auto Confirm User*를 켜요.
 5. SQL Editor에서 그 계정을 관리자로 등록해요.
@@ -52,6 +53,28 @@ Publishable key와 URL은 브라우저에 공개되는 값이라 저장소에 �
 1. Vercel에서 **Add New → Project**를 누르고 이 GitHub 저장소를 가져와요.
 2. Framework Preset은 **Other**로 두고, Build Command와 Output Directory는 비워 둬요.
 3. **Deploy**를 누르면 끝이에요. 이후로는 GitHub에 올릴 때마다 자동으로 다시 배포돼요.
+
+## 멤버 사진 올리기 (업로드 코드)
+
+사진 탭의 **+ 사진 올리기**는 누구나 누를 수 있어요. 처음 한 번만 업로드 코드를 묻고, 그 휴대폰에서는 다시 묻지 않아요.
+업로드 코드는 사진 올리기 전용 공용 계정의 비밀번호예요. 이 계정은 사진 추가만 할 수 있고, 지우기와 다른 내용 수정은 관리자만 할 수 있어요.
+
+1. **Authentication → Users → Add user**에서 계정을 만들어요.
+   - 이메일: `brave-photos@example.com` (`config.js`의 `memberEmail`과 같아야 해요)
+   - 비밀번호: 업로드 코드로 쓸 값 (6자 이상)
+   - *Auto Confirm User* 켜기
+2. SQL Editor에서 업로드 계정으로 등록해요.
+   ```sql
+   insert into public.bw_uploaders (user_id)
+   select id from auth.users where email = 'brave-photos@example.com';
+   ```
+3. 단톡방 공지에 업로드 코드를 올려요.
+
+코드를 바꾸고 싶을 때는 SQL Editor에서 실행해요. 이미 코드를 넣은 휴대폰은 계속 올릴 수 있어요.
+```sql
+update auth.users set encrypted_password = extensions.crypt('새코드', extensions.gen_salt('bf'))
+where email = 'brave-photos@example.com';
+```
 
 ## 관리자 모드
 
