@@ -557,7 +557,7 @@ const drawPhotos=()=>{
   $('albums').className='albums';
   $('albums').innerHTML=show.length?show.map(a=>{const cut=!sel&&a.ps.length>LIM,list=cut?a.ps.slice(0,LIM):a.ps;
     return `<div class="album"><h3>${esc(a.name)}<small>${esc(a.sub)}${a.sub?' · ':''}${a.ps.length}장</small></h3><div class="pg">${list.map((p,j)=>`<button type="button" class="pt" data-id="${esc(p.id)}" aria-label="${esc(a.name)} 사진 ${j+1}"><img src="${esc(p.thumb||p.url)}" alt="" loading="lazy" decoding="async">${cut&&j===LIM-1?`<span class="more" data-al="${esc(a.k)}">+${a.ps.length-LIM+1}</span>`:''}</button>`).join('')}</div></div>`}).join('')
-    :`<p class="empty">아직 올라온 사진이 없어요.<br>모임 사진은 운영진에게 카톡으로 보내 주세요.</p>`;
+    :`<p class="empty">아직 올라온 사진이 없어요.<br>오른쪽 위 ‘+ 사진 올리기’로 첫 사진을 올려 주세요.</p>`;
 };
 $('phChips').addEventListener('change',drawPhotos);
 $('albums').addEventListener('click',e=>{const more=e.target.closest('.more');
@@ -581,7 +581,7 @@ drawAll();
 /* ---------- Supabase ---------- */
 const CFG=window.BW_CONFIG||{};
 const sb=CFG.supabaseUrl&&CFG.supabaseKey&&window.supabase?window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseKey):null;
-const BUCKET='bw-photos';
+const BUCKET='bw-photos',PUB=(window.BW_CONFIG?.supabaseUrl||'').replace(/\/+$/,'')+'/storage/v1/object/public/'+BUCKET+'/gallery/';
 const toYMD=d=>d?String(d).slice(2,10).replace(/-/g,'.'):'';
 const fromYMD=v=>{v=(v||'').trim();if(!v)return null;let m=v.match(/^(\d{2}|\d{4})[.\-/](\d{1,2})[.\-/](\d{1,2})$/);if(!m)return undefined;const y=m[1].length===2?'20'+m[1]:m[1];return `${y}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`};
 const fetchAll=async()=>{
@@ -596,7 +596,7 @@ const fetchAll=async()=>{
     notices:nt.data.map(r=>({id:r.id,title:r.title,body:r.body||'',date:toYMD(r.notice_date),pin:r.pinned})),
     events:ev.data.map(r=>({id:r.id,date:toYMD(r.event_date),name:r.name,place:r.place||'',who:r.attendees||''})),
     rules:ru.data.map(r=>({id:r.id,t:r.title,p:r.body||'',sort:r.sort})),staff:st.data.map(r=>({id:r.id,role:r.role,nick:r.nick})),
-    photos:(ph.data||[]).map(r=>({id:r.id,event_id:r.event_id,url:r.url,thumb:r.thumb_url||'',path:r.path,tpath:r.thumb_path,caption:r.caption||'',uploader:r.uploader||''})).filter(p=>/^https:\/\//.test(p.url))};
+    photos:(ph.data||[]).map(r=>({id:r.id,event_id:r.event_id,url:r.url,thumb:r.thumb_url||'',path:r.path,tpath:r.thumb_path,caption:r.caption||'',uploader:r.uploader||''})).filter(p=>p.url.startsWith(PUB)&&(!p.thumb||p.thumb.startsWith(PUB)))};
   drawAll();
 };
 const live=!!sb;
