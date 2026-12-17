@@ -14,6 +14,7 @@
 | `config.js` | Supabase 주소와 공개 키, 관리자 이메일 |
 | `logo.webp` | 어두운 배경용 로고 |
 | `supabase/migrations/…_brave_workout_init.sql` | 표, 권한(RLS), 사진 저장소 만들기 |
+| `supabase/migrations/…_brave_workout_gallery.sql` | 사진 탭(모임 앨범)용 표 |
 
 `config.js`가 비어 있으면 페이지 안에 든 기본 내용(규칙·운영진·모임 기록)만 보여요. 멤버 정보는 Supabase에서만 불러와요. 연결 전에는 관리자 기능도 꺼져 있어요.
 
@@ -23,6 +24,7 @@
 
 1. 새 프로젝트를 만들어요. 리전은 서울(Northeast Asia, Seoul)을 권해요.
 2. **SQL Editor**에서 `supabase/migrations/…_brave_workout_init.sql` 내용을 붙여 넣고 실행해요.
+   이어서 `…_brave_workout_gallery.sql`도 실행해요. 사진 탭에 쓰는 표예요. 이미 설정을 마친 프로젝트라면 이 파일만 한 번 실행하면 돼요.
 3. 처음 데이터(멤버·모임·규칙·운영진)를 넣어요. 멤버 개인정보가 들어 있어서 이 공개 저장소에는 올리지 않고 따로 보관해요.
 4. **Authentication → Users → Add user**에서 관리자 계정을 만들어요. 이메일과 비밀번호를 넣고 *Auto Confirm User*를 켜요.
 5. SQL Editor에서 그 계정을 관리자로 등록해요.

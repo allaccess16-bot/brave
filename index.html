@@ -179,7 +179,7 @@ button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 #fallback{display:none;width:100%;min-height:160px;font-size:14px}
 footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px}
 @media(max-width:620px){header p{display:none}}
-@media(max-width:480px){nav .wrap{justify-content:space-between;gap:2px}nav a{padding:0 12px;font-size:14px}.stats div:nth-child(n+3){display:none}.stats div{padding:4px 10px}.tools .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tools .chips label{flex:none}}
+@media(max-width:480px){nav{padding-left:8px;padding-right:8px}nav .wrap{justify-content:space-between;gap:0}nav a{padding:0 9px;font-size:14px;letter-spacing:-.01em}.stats div:nth-child(n+3){display:none}.stats div{padding:4px 10px}.tools .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.tools .chips label{flex:none}}
 @media(prefers-reduced-motion:no-preference){.chips label,.seg label,nav a{transition:background .15s,color .15s}.t{transition:transform .15s}.t:hover{transform:translateY(-2px)}}
 
 header{background-blend-mode:soft-light,normal,normal,normal;background-size:240px,auto,auto,auto}
@@ -214,6 +214,30 @@ header{background-blend-mode:soft-light,normal,normal,normal;background-size:240
 @keyframes pIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.enter *{animation:none!important}}
 
+.albums{display:grid;gap:34px}
+.album h3{margin:0;font-size:19px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.album h3 small{font-size:13px;font-weight:500;color:var(--mute)}
+.album .pg{margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:16px;overflow:hidden}
+@media(min-width:720px){.album .pg{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
+.pt{position:relative;aspect-ratio:1;padding:0;border:0;background:var(--s2);cursor:pointer;overflow:hidden}
+.pt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.pt:hover img{transform:scale(1.04)}
+.pt:focus-visible{outline:2px solid var(--sky);outline-offset:-2px}
+.pt .more{position:absolute;inset:0;display:grid;place-items:center;background:rgba(9,9,11,.62);color:#fff;font-size:20px;font-weight:800}
+#photos .empty{background:var(--s1);border:1px dashed var(--line2);border-radius:20px;padding:40px 20px}
+#lb{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;margin:0;inset:0;border:0;border-radius:0;background:#000;display:none;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+#lb[open]{display:grid}
+.lbtop,.lbbot{padding:10px max(14px,env(safe-area-inset-left,0px));color:#ddd}
+.lbtop{display:flex;justify-content:space-between;align-items:center;padding-top:max(10px,env(safe-area-inset-top,0px));font-size:14px}
+.lbtop button,.lbnav button,.lbnav a{font:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;cursor:pointer}
+.lbnav button[id=lbPrev],.lbnav button[id=lbNext]{font-size:26px;padding:0}
+.lbnav button:disabled{opacity:.3}
+.lbimg{display:grid;place-items:center;min-height:0;touch-action:pan-y pinch-zoom}
+.lbimg img{max-width:100%;max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.lbbot{padding-bottom:max(12px,env(safe-area-inset-bottom,0px));display:grid;gap:8px}
+.lbbot p{margin:0;font-size:14px;color:#cfcfd6;min-height:1em;text-align:center}
+.lbnav{display:flex;justify-content:center;gap:10px}
+.lbnav .del{color:#ffb4b4}
 .adm{display:none!important}body.admin .adm{display:revert!important}
 body.admin{padding-bottom:110px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -277,7 +301,7 @@ body:not(.admin) .g{cursor:default}
   </div>
 </header>
 
-<nav><div class="wrap"><a href="#members">멤버</a><a href="#notice">공지</a><a href="#mbti">MBTI</a><a href="#rules">규칙</a><a href="#history">모임</a><a href="#join">자기소개</a></div></nav>
+<nav><div class="wrap"><a href="#members">멤버</a><a href="#notice">공지</a><a href="#mbti">MBTI</a><a href="#rules">규칙</a><a href="#history">모임</a><a href="#photos">사진</a><a href="#join">자기소개</a></div></nav>
 
 <section class="band view" id="members">
   <div class="wrap">
@@ -337,6 +361,24 @@ body:not(.admin) .g{cursor:default}
     <div class="tl" id="tl"></div>
   </div>
 </section>
+
+<section class="band view" id="photos">
+  <div class="wrap">
+    <div class="hd"><h2>사진</h2><button type="button" class="add adm" id="phAdd">+ 사진 올리기</button></div>
+    <p class="lead" id="phLead">엠티와 모임에서 찍은 사진을 모아 둬요.</p>
+    <p class="note adm" id="phSetup" hidden></p>
+    <div class="tools"><div class="chips" id="phChips"></div></div>
+    <div id="albums"></div>
+  </div>
+</section>
+
+<dialog id="lb" aria-label="사진 크게 보기">
+  <div class="lbtop"><span id="lbCnt"></span><button type="button" id="lbClose" aria-label="닫기">닫기</button></div>
+  <div class="lbimg" id="lbStage"><img id="lbImg" alt=""></div>
+  <div class="lbbot"><p id="lbCap"></p>
+    <div class="lbnav"><button type="button" id="lbPrev" aria-label="이전 사진">‹</button><a id="lbOpen" target="_blank" rel="noopener">원본 보기</a><button type="button" class="adm del" id="lbDel">삭제</button><button type="button" id="lbNext" aria-label="다음 사진">›</button></div>
+  </div>
+</dialog>
 
 <section class="band view" id="join">
   <div class="wrap">
@@ -410,7 +452,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const load=()=>{try{return JSON.parse($('state').textContent)}catch(e){return{}}};
 let S=load();
-const norm=()=>{['members','former','events','rules','staff','notices'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]})};norm();
+const norm=()=>{['members','former','events','rules','staff','notices','photos'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]})};norm();
 const head=e=>{if(e.n)return +e.n;const w=(e.who||'').trim();const m=w.match(/외\s*(\d+)\s*명/);if(m)return +m[1]+1;if(w.includes(','))return w.split(',').length;return null};
 const role=n=>(S.staff.find(s=>s.nick===n)||{}).role||'';
 const mbN=v=>((String(v||'').toUpperCase().match(/[EI][SN][TF][JP]/)||[''])[0]);
@@ -498,7 +540,40 @@ const drawNotices=()=>{
 };
 $('nlist').addEventListener('click',e=>{const b=e.target.closest('.ebtn');if(b)editNotice(+b.dataset.i)});
 
-const drawAll=()=>{drawStats();drawMembers();drawMbti();drawRules();drawEvents();drawNotices();$('tagline').textContent=S.tagline||''};
+/* ---------- 사진 ---------- */
+let PL=[],pi=-1,phMissing=false;
+const albumsOf=()=>{const by=new Map();S.photos.forEach(p=>{const k=S.events.some(e=>e.id&&e.id===p.event_id)?p.event_id:'etc';if(!by.has(k))by.set(k,[]);by.get(k).push(p)});
+  const A=evs().filter(e=>by.has(e.id)).map(e=>({k:e.id,name:e.name,sub:[e.date,e.place&&e.place!=='-'?e.place:''].filter(Boolean).join(' · '),ps:by.get(e.id)}));
+  if(by.has('etc'))A.push({k:'etc',name:'그 밖의 사진',sub:'',ps:by.get('etc')});return A};
+const drawPhotos=()=>{
+  const A=albumsOf();
+  radios('phChips','al',[['','전체 '+S.photos.length],...A.map(a=>[a.k,`${a.name}${a.sub&&/^\d/.test(a.sub)?' '+a.sub.slice(0,5):''} ${a.ps.length}`])]);
+  const sel=document.querySelector('input[name=al]:checked')?.value||'';
+  $('phChips').hidden=A.length<2;
+  $('phSetup').hidden=!phMissing;$('phSetup').textContent=phMissing?'사진 기능을 쓰려면 Supabase SQL Editor에서 사진용 SQL을 한 번 실행해 주세요. (README 참고)':'';
+  const show=sel?A.filter(a=>a.k===sel):A,LIM=9;
+  $('albums').className='albums';
+  $('albums').innerHTML=show.length?show.map(a=>{const cut=!sel&&a.ps.length>LIM,list=cut?a.ps.slice(0,LIM):a.ps;
+    return `<div class="album"><h3>${esc(a.name)}<small>${esc(a.sub)}${a.sub?' · ':''}${a.ps.length}장</small></h3><div class="pg">${list.map((p,j)=>`<button type="button" class="pt" data-id="${esc(p.id)}" aria-label="${esc(a.name)} 사진 ${j+1}"><img src="${esc(p.thumb||p.url)}" alt="" loading="lazy" decoding="async">${cut&&j===LIM-1?`<span class="more" data-al="${esc(a.k)}">+${a.ps.length-LIM+1}</span>`:''}</button>`).join('')}</div></div>`}).join('')
+    :`<p class="empty">아직 올라온 사진이 없어요.<br>모임 사진은 운영진에게 카톡으로 보내 주세요.</p>`;
+};
+$('phChips').addEventListener('change',drawPhotos);
+$('albums').addEventListener('click',e=>{const more=e.target.closest('.more');
+  if(more){const r=document.querySelector(`input[name=al][value="${CSS.escape(more.dataset.al)}"]`);if(r){r.checked=true;drawPhotos();$('photos').scrollIntoView({block:'start'})}return}
+  const b=e.target.closest('.pt');if(!b)return;const A=albumsOf();const a=A.find(x=>x.ps.some(p=>p.id===b.dataset.id));if(!a)return;
+  PL=a.ps.map(p=>({...p,album:a.name}));lbShow(PL.findIndex(p=>p.id===b.dataset.id))});
+const lbShow=i=>{if(!PL[i])return;pi=i;const p=PL[i];
+  $('lbImg').src=p.url;$('lbImg').alt=`${p.album} 사진`;$('lbCnt').textContent=`${p.album} · ${i+1} / ${PL.length}`;
+  $('lbCap').textContent=p.caption||'';$('lbOpen').href=p.url;$('lbPrev').disabled=i<=0;$('lbNext').disabled=i>=PL.length-1;$('lbDel').textContent='삭제';
+  [PL[i+1],PL[i-1]].forEach(n=>{if(n){const im=new Image();im.src=n.url}});
+  if(!$('lb').open)$('lb').showModal()};
+$('lbPrev').addEventListener('click',()=>lbShow(pi-1));$('lbNext').addEventListener('click',()=>lbShow(pi+1));
+$('lbClose').addEventListener('click',()=>$('lb').close());
+$('lb').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbShow(pi-1);if(e.key==='ArrowRight')lbShow(pi+1)});
+{let x0=null,y0=0;$('lbStage').addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY});
+ $('lbStage').addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))lbShow(pi+(dx<0?1:-1))})}
+
+const drawAll=()=>{drawStats();drawMembers();drawMbti();drawRules();drawEvents();drawNotices();drawPhotos();$('tagline').textContent=S.tagline||''};
 drawAll();
 
 /* ---------- Supabase ---------- */
@@ -511,12 +586,15 @@ const fetchAll=async()=>{
   const q=(t,o)=>sb.from(t).select('*').order(o||'created_at',{ascending:true});
   const [mb,nt,ev,ru,st,se]=await Promise.all([sb.from('bw_members').select('*').order('sort').order('created_at'),q('bw_notices'),q('bw_events'),sb.from('bw_rules').select('*').order('sort'),sb.from('bw_staff').select('*').order('sort'),sb.from('bw_settings').select('*')]);
   const err=[mb,nt,ev,ru,st,se].find(r=>r.error);if(err)throw err.error;
+  let ph;try{ph=await sb.from('bw_photos').select('*').order('created_at',{ascending:true})}catch(e){ph={error:e}}
+  phMissing=!!ph.error;if(ph.error)console.warn('bw_photos',ph.error);
   const M=mb.data.map(r=>({id:r.id,nick:r.nick,name:r.name||'',area:r.area||'',mbti:mbN(r.mbti),ig:r.ig||'',intro:r.intro||'',photo:r.photo_url||'',status:r.status,sort:r.sort}));
   const set=Object.fromEntries(se.data.map(r=>[r.key,r.value]));
   S={tagline:set.tagline||'',founded:set.founded||'',members:M.filter(m=>m.status!=='former'),former:M.filter(m=>m.status==='former'),
     notices:nt.data.map(r=>({id:r.id,title:r.title,body:r.body||'',date:toYMD(r.notice_date),pin:r.pinned})),
     events:ev.data.map(r=>({id:r.id,date:toYMD(r.event_date),name:r.name,place:r.place||'',who:r.attendees||''})),
-    rules:ru.data.map(r=>({id:r.id,t:r.title,p:r.body||'',sort:r.sort})),staff:st.data.map(r=>({id:r.id,role:r.role,nick:r.nick}))};
+    rules:ru.data.map(r=>({id:r.id,t:r.title,p:r.body||'',sort:r.sort})),staff:st.data.map(r=>({id:r.id,role:r.role,nick:r.nick})),
+    photos:(ph.data||[]).map(r=>({id:r.id,event_id:r.event_id,url:r.url,thumb:r.thumb_url||'',path:r.path,tpath:r.thumb_path,caption:r.caption||''})).filter(p=>/^https:\/\//.test(p.url))};
   drawAll();
 };
 const live=!!sb;
@@ -531,7 +609,8 @@ const after=async(ok)=>{try{await fetchAll();$('abarMsg').textContent=ok||'저�
 const fail=e=>{console.error(e);$('abarMsg').textContent=/JWT|session|auth/i.test(e?.message||'')?'로그인이 풀렸어요. 다시 로그인해 주세요.':'저장하지 못했어요. 잠시 뒤 다시 해 주세요.'};
 
 /* 사진: 긴 변 900px JPEG로 줄여서 올림 */
-const shrink=file=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('사진 변환 실패')),'image/jpeg',.85)};im.onerror=()=>rej(new Error('사진을 읽지 못했어요'));im.src=u});
+const shrink=(file,max=900,qq=.85)=>new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('사진 변환 실패')),'image/jpeg',qq)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('사진을 읽지 못했어요'))};im.src=u});
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
 const upload=async(file,key)=>{const blob=await shrink(file);const path=`${key}-${(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}.jpg`;
   await run(sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/jpeg',upsert:true}));
   return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl};
@@ -540,15 +619,15 @@ const upload=async(file,key)=>{const blob=await shrink(file);const path=`${key}-
 let edSave=null,edDel=null,edX=null,edOk=null,edNeed=null;
 const edit=(title,fields,obj,o={})=>{
   $('edTitle').textContent=title;
-  $('edForm').innerHTML=fields.map(f=>`<label class="f"><span class="lab">${f.l}${f.h?`<small>${f.h}</small>`:''}</span>${f.t==='area'?`<textarea id="ef_${f.k}" rows="${f.r||4}">${esc(obj[f.k]??'')}</textarea>`:f.t==='check'?`<span class="chk"><input type="checkbox" id="ef_${f.k}"${obj[f.k]?' checked':''}><span>${f.c}</span></span>`:f.t==='file'?`<input type="file" id="ef_${f.k}" accept="image/*">`:`<input type="text" id="ef_${f.k}" value="${esc(obj[f.k]??'')}" placeholder="${esc(f.p||'')}">`}</label>`).join('');
-  edSave=()=>{const out={...obj};fields.forEach(f=>{const el=$('ef_'+f.k);out[f.k]=f.t==='check'?el.checked:f.t==='file'?el.files[0]||null:el.value.trim()});return out};
+  $('edForm').innerHTML=fields.map(f=>`<label class="f"><span class="lab">${f.l}${f.h?`<small>${f.h}</small>`:''}</span>${f.t==='area'?`<textarea id="ef_${f.k}" rows="${f.r||4}">${esc(obj[f.k]??'')}</textarea>`:f.t==='check'?`<span class="chk"><input type="checkbox" id="ef_${f.k}"${obj[f.k]?' checked':''}><span>${f.c}</span></span>`:f.t==='file'?`<input type="file" id="ef_${f.k}" accept="image/*">`:f.t==='files'?`<input type="file" id="ef_${f.k}" accept="image/*" multiple>`:f.t==='select'?`<select id="ef_${f.k}">${f.o.map(([v,l])=>`<option value="${esc(v)}"${String(obj[f.k]??'')===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input type="text" id="ef_${f.k}" value="${esc(obj[f.k]??'')}" placeholder="${esc(f.p||'')}">`}</label>`).join('');
+  edSave=()=>{const out={...obj};fields.forEach(f=>{const el=$('ef_'+f.k);out[f.k]=f.t==='check'?el.checked:f.t==='file'?el.files[0]||null:f.t==='files'?[...el.files]:el.value.trim()});return out};
   edDel=o.del||null;edX=o.extra||null;edOk=o.ok;edNeed=o.need;
   $('edDel').hidden=!edDel;$('edDel').textContent='삭제';
   $('edX').hidden=!edX;if(edX)$('edX').textContent=edX.l;
   $('edMsg').textContent='';$('edOk').disabled=false;
   $('ed').showModal();setTimeout(()=>$('edForm').querySelector('input[type=text],textarea')?.focus(),30)};
 const act=async(fn,v)=>{$('edOk').disabled=true;$('edMsg').textContent='저장하는 중…';
-  try{await fn(v);$('ed').close();await after()}catch(e){fail(e);$('edMsg').textContent=e?.message==='날짜'?'날짜는 26.12.04처럼 적어 주세요.':e?.message==='MBTI'?'MBTI는 ENFP처럼 네 글자로 적어 주세요.':'저장하지 못했어요. 다시 해 주세요.'}finally{$('edOk').disabled=false}};
+  try{await fn(v);$('ed').close();await after()}catch(e){fail(e);$('edMsg').textContent=e?.message==='날짜'?'날짜는 26.12.04처럼 적어 주세요.':e?.message==='MBTI'?'MBTI는 ENFP처럼 네 글자로 적어 주세요.':e?.message==='사진'?'사진을 골라 주세요.':e?.partial?e.message:'저장하지 못했어요. 다시 해 주세요.'}finally{$('edOk').disabled=false}};
 $('edOk').addEventListener('click',()=>{const v=edSave();if(edNeed&&!v[edNeed]){$('edMsg').textContent='필수 항목을 채워 주세요.';return}act(edOk,v)});
 $('edCancel').addEventListener('click',()=>$('ed').close());
 $('edDel').addEventListener('click',()=>{if($('edDel').textContent==='삭제'){$('edDel').textContent='정말 삭제할까요?';return}act(edDel)});
@@ -588,6 +667,29 @@ document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()
     if(S.staff.length)await run(T('bw_staff').delete().in('id',S.staff.map(x=>x.id)));if(rows.length)await run(T('bw_staff').insert(rows))}});
   if(k==='tagline')edit('소개 문구 수정',[{k:'tagline',l:'상단 소개 문구'},{k:'founded',l:'방이 생긴 날',p:'예: 2025.04.21'}],S,{ok:v=>run(T('bw_settings').upsert([{key:'tagline',value:v.tagline},{key:'founded',value:v.founded}]))});
 }));
+
+/* 사진 올리기 / 지우기 */
+$('phAdd').addEventListener('click',()=>{
+  const sel=document.querySelector('input[name=al]:checked')?.value||'';
+  const opts=[...evs().filter(e=>e.id).map(e=>[e.id,`${e.date||'예정'} ${e.name}`]),['','그 밖의 사진']];
+  edit('사진 올리기',[{k:'ev',l:'어느 모임 사진인가요',t:'select',o:opts},{k:'files',l:'사진',h:'여러 장을 한 번에 고를 수 있어요',t:'files'},{k:'caption',l:'설명',h:'선택 · 고른 사진 모두에 붙어요'}],
+    {ev:sel&&sel!=='etc'?sel:(evs().find(e=>e.id&&e.date&&e.date<=nowYMD)||{}).id||''},
+    {ok:async v=>{if(!v.files.length)throw new Error('사진');let ok=0;const bad=[];
+      for(const [i,f] of v.files.entries()){$('edMsg').textContent=`${i+1} / ${v.files.length}장 올리는 중…`;
+        try{const [big,small]=await Promise.all([shrink(f,1600,.82),shrink(f,480,.72)]);const id=uid(),path=`gallery/${id}.jpg`,tpath=`gallery/${id}_t.jpg`;
+          await run(sb.storage.from(BUCKET).upload(path,big,{contentType:'image/jpeg'}));
+          await run(sb.storage.from(BUCKET).upload(tpath,small,{contentType:'image/jpeg'}));
+          const pub=x=>sb.storage.from(BUCKET).getPublicUrl(x).data.publicUrl;
+          await run(T('bw_photos').insert({event_id:v.ev||null,url:pub(path),thumb_url:pub(tpath),path,thumb_path:tpath,caption:v.caption||null}));ok++}
+        catch(e){console.error(e);bad.push(f.name)}}
+      if(bad.length){await fetchAll().catch(()=>{});const e=new Error(`${ok}장 올렸고 ${bad.length}장은 실패했어요: ${bad.slice(0,3).join(', ')}${bad.length>3?' 외':''}`);e.partial=true;throw e}}});
+});
+$('lbDel').addEventListener('click',async()=>{const p=PL[pi];if(!p||!admin)return;
+  if($('lbDel').textContent==='삭제'){$('lbDel').textContent='정말 삭제?';return}
+  $('lbDel').disabled=true;
+  try{await run(T('bw_photos').delete().eq('id',p.id));sb.storage.from(BUCKET).remove([p.path,p.tpath].filter(Boolean)).catch(()=>{});
+    PL.splice(pi,1);await after('사진을 지웠어요.');if(PL.length)lbShow(Math.min(pi,PL.length-1));else $('lb').close()}
+  catch(e){fail(e);$('lbDel').textContent='삭제 실패'}finally{$('lbDel').disabled=false}});
 
 /* 로그인 */
 let pwMode=false;
@@ -658,10 +760,10 @@ $('reset').addEventListener('click',()=>{const els=[...document.querySelectorAll
 render();
 
 /* ---------- 탭 ---------- */
-const VIEWS=['members','notice','mbti','rules','history','join'];
+const VIEWS=['members','notice','mbti','rules','history','photos','join'];
 const route=()=>{const id=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'members';
   VIEWS.forEach(v=>$(v).classList.toggle('on',v===id));
-  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+id?(a.setAttribute('aria-current','page'),a.scrollIntoView({block:'nearest',inline:'nearest'})):a.removeAttribute('aria-current'));
   window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();try{history.scrollRestoration='manual'}catch(e){}addEventListener('load',()=>setTimeout(()=>window.scrollTo(0,0),60));
 }
