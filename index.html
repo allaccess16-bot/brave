@@ -365,7 +365,7 @@ body:not(.admin) .g{cursor:default}
 <section class="band view" id="photos">
   <div class="wrap">
     <div class="hd"><h2>사진</h2><button type="button" class="add" id="phAdd">+ 사진 올리기</button></div>
-    <p class="lead" id="phLead">엠티와 모임에서 찍은 사진을 모아 둬요. 단톡방 공지에 있는 업로드 코드만 있으면 누구나 올릴 수 있어요.</p>
+    <p class="lead" id="phLead">엠티와 모임에서 찍은 사진을 모아 둬요. 누구나 바로 올릴 수 있어요.</p>
     <p class="note" id="phMsg" aria-live="polite"></p>
     <p class="note adm" id="phSetup" hidden></p>
     <div class="tools"><div class="chips" id="phChips"></div></div>
@@ -430,7 +430,7 @@ body:not(.admin) .g{cursor:default}
 <dialog id="login" aria-labelledby="lgTitle"><form id="lgForm" class="dpad">
   <h3 id="lgTitle">관리자 로그인</h3><p class="note" id="lgLead"></p>
   <label class="f" id="emailWrap"><span class="lab">관리자 이메일</span><input type="email" id="email" autocomplete="username"></label>
-  <label class="f"><span class="lab" id="pwLab">비밀번호</span><input type="password" id="pw" autocomplete="current-password"></label>
+  <label class="f"><span class="lab">비밀번호</span><input type="password" id="pw" autocomplete="current-password"></label>
   <label class="f" id="pw2wrap" hidden><span class="lab">한 번 더</span><input type="password" id="pw2" autocomplete="new-password"></label>
   <p class="emsg" id="pwMsg"></p>
   <div class="drow"><button type="button" id="lgCancel" class="sec">취소</button><button type="submit" class="pri">확인</button></div>
@@ -628,7 +628,7 @@ const edit=(title,fields,obj,o={})=>{
   $('edMsg').textContent='';$('edOk').disabled=false;
   $('ed').showModal();setTimeout(()=>$('edForm').querySelector('input[type=text],textarea')?.focus(),30)};
 const act=async(fn,v)=>{$('edOk').disabled=true;$('edMsg').textContent='저장하는 중…';
-  try{await fn(v);$('ed').close();await after()}catch(e){fail(e);$('edMsg').textContent=e?.message==='날짜'?'날짜는 26.12.04처럼 적어 주세요.':e?.message==='MBTI'?'MBTI는 ENFP처럼 네 글자로 적어 주세요.':e?.message==='사진'?'사진을 골라 주세요.':e?.partial?e.message:'저장하지 못했어요. 다시 해 주세요.'}finally{$('edOk').disabled=false}};
+  try{await fn(v);$('ed').close();await after()}catch(e){fail(e);$('edMsg').textContent=e?.message==='날짜'?'날짜는 26.12.04처럼 적어 주세요.':e?.message==='MBTI'?'MBTI는 ENFP처럼 네 글자로 적어 주세요.':e?.message==='사진'?'사진을 골라 주세요.':e?.message==='30장'?'한 번에 30장까지 올릴 수 있어요. 나눠서 올려 주세요.':e?.partial?e.message:'저장하지 못했어요. 다시 해 주세요.'}finally{$('edOk').disabled=false}};
 $('edOk').addEventListener('click',()=>{const v=edSave();if(edNeed&&!v[edNeed]){$('edMsg').textContent='필수 항목을 채워 주세요.';return}act(edOk,v)});
 $('edCancel').addEventListener('click',()=>$('ed').close());
 $('edDel').addEventListener('click',()=>{if($('edDel').textContent==='삭제'){$('edDel').textContent='정말 삭제할까요?';return}act(edDel)});
@@ -670,19 +670,15 @@ document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()
 }));
 
 /* 사진 올리기 / 지우기 */
-const canUp=async()=>{const {data:{user}}=await sb.auth.getUser();if(!user)return false;const r=await sb.rpc('bw_can_upload');return r.data===true};
-$('phAdd').addEventListener('click',async()=>{$('phMsg').textContent='';
+$('phAdd').addEventListener('click',()=>{$('phMsg').textContent='';
   if(!live){$('phMsg').textContent='Supabase 연결 후 사용할 수 있어요.';return}
-  if(admin){openUpload();return}
-  try{if(await canUp()){openUpload();return}}catch(e){}
-  if(!CFG.memberEmail){$('phMsg').textContent='사진 올리기가 아직 준비되지 않았어요. 운영진에게 알려 주세요.';return}
-  openCode()});
+  openUpload()});
 const openUpload=()=>{
   const sel=document.querySelector('input[name=al]:checked')?.value||'';
   const opts=[...evs().filter(e=>e.id).map(e=>[e.id,`${e.date||'예정'} ${e.name}`]),['','그 밖의 사진']];
-  edit('사진 올리기',[{k:'ev',l:'어느 모임 사진인가요',t:'select',o:opts},{k:'files',l:'사진',h:'여러 장을 한 번에 고를 수 있어요',t:'files'},{k:'caption',l:'설명',h:'선택 · 고른 사진 모두에 붙어요'},{k:'who',l:'올린 사람',h:'선택',p:'닉네임'}],
+  edit('사진 올리기',[{k:'ev',l:'어느 모임 사진인가요',t:'select',o:opts},{k:'files',l:'사진',h:'한 번에 30장까지 고를 수 있어요',t:'files'},{k:'caption',l:'설명',h:'선택 · 고른 사진 모두에 붙어요'},{k:'who',l:'올린 사람',h:'선택',p:'닉네임'}],
     {ev:sel&&sel!=='etc'?sel:(evs().find(e=>e.id&&e.date&&e.date<=nowYMD)||{}).id||'',who:(()=>{try{return localStorage.getItem('bw_nick')||''}catch(e){return ''}})()},
-    {ok:async v=>{if(!v.files.length)throw new Error('사진');let ok=0;const bad=[];try{v.who&&localStorage.setItem('bw_nick',v.who)}catch(e){}
+    {ok:async v=>{if(!v.files.length)throw new Error('사진');if(v.files.length>30)throw new Error('30장');let ok=0;const bad=[];try{v.who&&localStorage.setItem('bw_nick',v.who)}catch(e){}
       for(const [i,f] of v.files.entries()){$('edMsg').textContent=`${i+1} / ${v.files.length}장 올리는 중…`;
         try{const [big,small]=await Promise.all([shrink(f,1600,.82),shrink(f,480,.72)]);const id=uid(),path=`gallery/${id}.jpg`,tpath=`gallery/${id}_t.jpg`;
           await run(sb.storage.from(BUCKET).upload(path,big,{contentType:'image/jpeg'}));
@@ -701,11 +697,8 @@ $('lbDel').addEventListener('click',async()=>{const p=PL[pi];if(!p||!admin)retur
   catch(e){fail(e);$('lbDel').textContent='삭제 실패'}finally{$('lbDel').disabled=false}});
 
 /* 로그인 */
-let pwMode=false,codeMode=false;
-const openCode=()=>{pwMode=false;codeMode=true;$('pw').value='';$('pwMsg').textContent='';
-  $('lgTitle').textContent='사진 올리기';$('lgLead').textContent='단톡방 공지에 있는 업로드 코드를 넣어 주세요. 한 번 넣으면 이 휴대폰에서는 다시 묻지 않아요.';
-  $('pwLab').textContent='업로드 코드';$('pw').autocomplete='off';$('emailWrap').hidden=true;$('pw2wrap').hidden=true;$('login').showModal();setTimeout(()=>$('pw').focus(),30)};
-const openLogin=(change)=>{pwMode=!!change;codeMode=false;$('pwLab').textContent='비밀번호';$('pw').autocomplete='current-password';$('pw').value='';$('pw2').value='';$('pwMsg').textContent='';
+let pwMode=false;
+const openLogin=(change)=>{pwMode=!!change;$('pw').value='';$('pw2').value='';$('pwMsg').textContent='';
   $('lgTitle').textContent=change?'비밀번호 바꾸기':'관리자 로그인';
   $('lgLead').textContent=change?'새 비밀번호를 두 번 넣어 주세요. 8자 이상이에요.':'비밀번호를 넣으면 공지와 내용을 고칠 수 있어요.';
   $('emailWrap').hidden=change||!!CFG.adminEmail;$('pw2wrap').hidden=!change;$('login').showModal();setTimeout(()=>($('emailWrap').hidden?$('pw'):$('email')).focus(),30)};
@@ -720,10 +713,6 @@ $('lgForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('pw
   try{
     if(pwMode){if(p.length<8){$('pwMsg').textContent='8자 이상으로 정해 주세요.';return}if(p!==$('pw2').value){$('pwMsg').textContent='두 번 넣은 비밀번호가 달라요.';return}
       await run(sb.auth.updateUser({password:p}));$('login').close();$('abarMsg').textContent='비밀번호를 바꿨어요.';return}
-    if(codeMode){const r=await sb.auth.signInWithPassword({email:CFG.memberEmail,password:p});
-      if(r.error){$('pwMsg').textContent='코드가 맞지 않아요.';$('pw').select();return}
-      if(!await canUp().catch(()=>false)){await sb.auth.signOut();$('pwMsg').textContent='지금은 사진을 올릴 수 없어요. 운영진에게 알려 주세요.';return}
-      $('login').close();openUpload();return}
     const email=CFG.adminEmail||$('email').value.trim();
     const r=await sb.auth.signInWithPassword({email,password:p});
     if(r.error){$('pwMsg').textContent='비밀번호가 맞지 않아요.';$('pw').select();return}
